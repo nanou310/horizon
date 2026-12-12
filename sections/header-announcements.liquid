@@ -14,7 +14,8 @@
   style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
 >
   {% liquid
-    assign autoplay = false
+    assign autoplay = true
+
     assign show_arrows = false
     if section.blocks.size > 1
       assign autoplay = true
@@ -29,7 +30,7 @@
     {% endif %}
   >
     {% if show_arrows %}
-      {% render 'slideshow-arrows', icon_style: 'chevron' %}
+      {% render 'slideshow-arrows', icon_style: 'plus' %}
     {% endif %}
 
     <div class="announcement-bar__slides">
@@ -117,7 +118,7 @@
   }
 
   .announcement-bar__text:first-child {
-    margin: 0;
+    margin: 20px;
   }
 
   .announcement-bar__link {
